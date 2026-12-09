@@ -24,6 +24,30 @@
           "value": "若下界独立于 $n$，它就能为论文中固定秩下随机选取 Pauli 乘积测量设置的集中性论证提供所需的谱下界。"
         }
       },
+      "review": {
+        "boundary_cases": "For n = 0 the only density state is scalar one. Exact rank above the dimension is impossible. The freeze states the zero-probability convention.",
+        "correspondence": {
+          "conclusion": "For each positive rank a positive c independent of ion count, state and tangent would bound the Fisher form below by c times the squared Frobenius norm of the tangent.",
+          "correspondence": "In local coordinates the derivative v has squared norm wᵀGw and directional Fisher information wᵀĪw. The Rayleigh quotient of G^{-1/2} Ī G^{-1/2} gives the same lower bound.",
+          "definitions": "Section 2, Eqs. (2)–(4) defines the joint measurement, rank chart and per-setting Fisher matrix. Section 4.1 gives the full average. Appendix A, Eq. (A.2) defines the Frobenius metric.",
+          "hypotheses": "The state is a positive semidefinite trace-one matrix with exact positive rank. The tangent is the derivative at zero of a real curve preserving density and rank.",
+          "reviewer": "site-review-mttQiEIjdti7W6c_ijqIEbEprNwEql4u0sjX40joetw",
+          "scope": "The frozen tangent version allows n = 0 and full rank. The paper’s model assumes r < d. The fixed rank-one witnesses have positive n and therefore satisfy the paper’s rank restriction.",
+          "source_statement": "The paper asks for a strictly positive lower bound for the least normalized full-Pauli Fisher eigenvalue at fixed rank, across all states of that rank and arbitrarily many ions. See §4.1, p. 11."
+        },
+        "dependencies": "The frozen input imports Mathlib. The disproof uses the fixed TrureTuring module and a bridge for the product Pauli eigenvectors and matching readouts.",
+        "domains": "Ion counts and ranks are natural numbers. Operators are complex matrices on binary words. Constants, curve parameters and directional readouts are real.",
+        "evidence": {
+          "audit_sha256": "97e4943d489d4fc7c9000fa8c471f57c16bc2d007cceb5b7f286fdc4980d98b4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3ad7de873333c21cb3cabf301f1c2b7691dcb743c4d155d88bfc0d25a1f001bf"
+        },
+        "nonvacuity": "Rank-one GHZ phase curves at positive n supply nonzero admissible tangents. All their X/Y-only outcomes have positive probability.",
+        "preparer": "site-publication-c6926d84922b58a71bad81e5d607d5131bfbe035",
+        "reviewer": "site-review-mttQiEIjdti7W6c_ijqIEbEprNwEql4u0sjX40joetw",
+        "source_sha256": "8c8688f3d7276373090b45f2de936c337ad432c247f43c81df0f31d6cbc7b75c",
+        "target_digest": "aaaacbe672af0a025b9acf510e52b863aa262b8fe4ca2d671b74434e75106f0b"
+      },
       "source": {
         "authors": [
           "Anirudh Acharya",
@@ -36,7 +60,7 @@
         "revision": "c6926d84922b58a71bad81e5d607d5131bfbe035",
         "sha256": "8c8688f3d7276373090b45f2de936c337ad432c247f43c81df0f31d6cbc7b75c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "aaaacbe672af0a025b9acf510e52b863aa262b8fe4ca2d671b74434e75106f0b"
     }
   }
