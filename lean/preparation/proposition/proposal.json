@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each fixed rank $r\\ge 1$, is there a constant $c_r>0$ that works for every $n$, every rank-$r$ density matrix $\\rho$, and every rank-$r$ tangent $v$ at that state, so that",
+      "id": "rank-uniformity",
+      "lean_fragment": "∀ r : ℕ, 1 ≤ r → ∃ c : ℝ, 0 < c ∧ ∀ n : ℕ,\n    ∀ ρ v : PauliFisher.Operator n,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $d=2^n$. A density matrix is a complex $d\\times d$ positive semidefinite matrix of trace one.",
+      "id": "density-and-dimension",
+      "lean_fragment": "def PauliFisher.IsDensity {n : ℕ} (ρ : PauliFisher.Operator n) : Prop :=\n  ρ.PosSemidef ∧ ρ.trace = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The tangent $v$ is the derivative at zero of a curve $\\gamma\\colon\\mathbb R\\to M_d(\\mathbb C)$ with $\\gamma(0)=\\rho$ and with $\\gamma(t)$ a rank-$r$ density matrix for every real $t$. Differentiability is required at zero.",
+      "id": "rank-tangent",
+      "lean_fragment": "def PauliFisher.IsRankTangent {n : ℕ} (r : ℕ) (ρ v : PauliFisher.Operator n) : Prop :=\n  ∃ γ : ℝ → PauliFisher.Operator n,\n    γ 0 = ρ ∧ HasDerivAt γ v 0 ∧ ∀ t, PauliFisher.IsDensity (γ t) ∧ (γ t).rank = r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $s\\in\\{X,Y,Z\\}^n$ and $o\\in\\{+1,-1\\}^n$, let $u_{s,o}$ be the tensor product of unit eigenvectors for the corresponding Pauli observables and eigenvalues. Write $p_A(o\\mid s)=\\operatorname{Re}\\langle u_{s,o},A u_{s,o}\\rangle$ for the real readout of a matrix $A$.",
+      "id": "joint-pauli-readout",
+      "lean_fragment": "noncomputable def PauliFisher.eigenvector (s : Fin 3) (o : Fin 2) : Fin 2 → ℂ :=\n  let a : ℂ := ((Real.sqrt 2)⁻¹ : ℝ)\n  let sign : ℂ := (-1 : ℂ) ^ (o : ℕ)\n  if s = 2 then\n    if o = 0 then ![1, 0] else ![0, 1]\n  else if s = 0 then ![a, sign * a]\n  else ![a, Complex.I * sign * a]\n\nnoncomputable def PauliFisher.productVector {n : ℕ} (s : Fin n → Fin 3)\n    (o : PauliFisher.Word n) (b : PauliFisher.Word n) : ℂ :=\n  ∏ j, PauliFisher.eigenvector (s j) (o j) (b j)\n\nnoncomputable def PauliFisher.readout {n : ℕ} (A : PauliFisher.Operator n)\n    (u : PauliFisher.Word n → ℂ) : ℝ :=\n  (star u ⬝ᵥ (A *ᵥ u)).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Then\n$$\n\\bar I_\\rho(v)=3^{-n}\\sum_{s\\in\\{X,Y,Z\\}^n}\\ \\sum_{o\\in\\{+1,-1\\}^n}\n\\frac{p_v(o\\mid s)^2}{p_\\rho(o\\mid s)}.\n$$\nThe formalization assigns zero to a summand with $p_\\rho(o\\mid s)=0$.",
+      "id": "mean-fisher",
+      "lean_fragment": "noncomputable def PauliFisher.settingFisher {n : ℕ} (ρ v : PauliFisher.Operator n)\n    (s : Fin n → Fin 3) : ℝ :=\n  ∑ o : PauliFisher.Word n, PauliFisher.readout v (PauliFisher.productVector s o) ^ 2 /\n    PauliFisher.readout ρ (PauliFisher.productVector s o)\n\nnoncomputable def PauliFisher.averageFisher {n : ℕ} (ρ v : PauliFisher.Operator n) : ℝ :=\n  Finset.univ.expect (PauliFisher.settingFisher ρ v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nc_r\\,\\operatorname{Re}\\operatorname{Tr}(v^2)\\le \\bar I_\\rho(v)?\n$$\nHere $\\bar I_\\rho(v)$ is the quadratic form of the average Fisher information in the tangent direction $v$. In the paper’s local coordinates, a direction $w$ gives $v=\\sum_a w_a\\partial_a\\rho$, with $\\operatorname{Re}\\operatorname{Tr}(v^2)=w^{\\mathsf T}Gw$ and $\\bar I_\\rho(v)=w^{\\mathsf T}\\bar Iw$. The Rayleigh quotient of $G^{-1/2}\\bar I G^{-1/2}$ gives the stated lower bound.",
+      "id": "frobenius-normalized-bound",
+      "lean_fragment": "c * (v * v).trace.re ≤ PauliFisher.averageFisher ρ v",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c6926d84922b58a71bad81e5d607d5131bfbe035",
+  "reading": {
+    "en": {
+      "contribution": "The target gives the eigenvalue bound as an inequality on rank-preserving tangents and records the zero-probability convention.",
+      "credit": "Anirudh Acharya, Theodore Kypraios and Mădălin Guţă pose the conjecture in §4.1, p. 11. The fixed TrureTuring declaration supplies the rank-one GHZ disproof.",
+      "motivation": "At fixed rank a dimension-independent lower spectral bound would supply an input for the paper’s concentration argument for random Pauli settings.",
+      "statement": "For a state $\\rho$ of $n$ two-level ions, let $\\bar I_\\rho$ be the classical Fisher information averaged uniformly over all $3^n$ product Pauli settings, using the full joint outcome of each setting. For each fixed rank $r\\ge 1$, is there a constant $c_r>0$ that works for every $n$, every rank-$r$ density matrix $\\rho$, and every rank-$r$ tangent $v$ at that state, so that\n$$\nc_r\\,\\operatorname{Re}\\operatorname{Tr}(v^2)\\le \\bar I_\\rho(v)?\n$$\nHere $\\bar I_\\rho(v)$ is the quadratic form of the average Fisher information in the tangent direction $v$. In the paper’s local coordinates, a direction $w$ gives $v=\\sum_a w_a\\partial_a\\rho$, with $\\operatorname{Re}\\operatorname{Tr}(v^2)=w^{\\mathsf T}Gw$ and $\\bar I_\\rho(v)=w^{\\mathsf T}\\bar Iw$. The Rayleigh quotient of $G^{-1/2}\\bar I G^{-1/2}$ gives the stated lower bound.",
+      "title": "Acharya–Kypraios–Guţă conjecture on a uniform lower bound for Pauli Fisher information"
+    },
+    "zh": {
+      "contribution": "形式目标用保持秩的切向量写出 Frobenius 归一化谱下界的坐标无关表述，并明确零概率结果的求和约定。",
+      "credit": "Anirudh Acharya、Theodore Kypraios 和 Mădălin Guţă 在 arXiv:1510.03229v2 第 4.1 节第 11 页提出本猜想。TrureTuring 的固定声明用秩一 GHZ 相位切向量否证它。",
+      "motivation": "固定秩下与离子数无关的最低谱下界，可为论文中随机 Pauli 乘积设置的 Fisher 信息集中性论证提供所需条件。",
+      "statement": "设 $\\rho$ 为 $n$ 个二能级离子的量子态。令 $\\bar I_\\rho$ 为对全部 $3^n$ 个 Pauli 乘积测量设置均匀平均得到的经典 Fisher 信息，每个设置保留完整的联合结果。对每个固定的秩 $r\\ge 1$，是否存在常数 $c_r>0$，使得对每个 $n$、每个秩为 $r$ 的密度矩阵 $\\rho$，以及该点每个秩 $r$ 切向量 $v$，都有\n$$\nc_r\\,\\operatorname{Re}\\operatorname{Tr}(v^2)\\le \\bar I_\\rho(v)?\n$$\n其中 $\\bar I_\\rho(v)$ 是平均 Fisher 信息沿 $v$ 的二次型。用论文的局部坐标表示时，方向 $w$ 给出 $v=\\sum_a w_a\\partial_a\\rho$，于是 $\\operatorname{Re}\\operatorname{Tr}(v^2)=w^{\\mathsf T}Gw$ 且 $\\bar I_\\rho(v)=w^{\\mathsf T}\\bar Iw$。所问下界由 $G^{-1/2}\\bar I G^{-1/2}$ 的 Rayleigh 商给出。",
+      "title": "Acharya–Kypraios–Guţă 的 Pauli 测量 Fisher 信息统一下界猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-165536-9D9C-AcharyaKypraiosGutaPauliFisherLowerBound",
+  "review_scope": {
+    "boundary_cases": "For n = 0 the only density state is scalar one. Exact rank above the dimension is impossible. The freeze states the zero-probability convention.",
+    "correspondence": {
+      "conclusion": "For each positive rank a positive c independent of ion count, state and tangent would bound the Fisher form below by c times the squared Frobenius norm of the tangent.",
+      "correspondence": "In local coordinates the derivative v has squared norm wᵀGw and directional Fisher information wᵀĪw. The Rayleigh quotient of G^{-1/2} Ī G^{-1/2} gives the same lower bound.",
+      "definitions": "Section 2, Eqs. (2)–(4) defines the joint measurement, rank chart and per-setting Fisher matrix. Section 4.1 gives the full average. Appendix A, Eq. (A.2) defines the Frobenius metric.",
+      "hypotheses": "The state is a positive semidefinite trace-one matrix with exact positive rank. The tangent is the derivative at zero of a real curve preserving density and rank.",
+      "reviewer": "site-review-mttQiEIjdti7W6c_ijqIEbEprNwEql4u0sjX40joetw",
+      "scope": "The frozen tangent version allows n = 0 and full rank. The paper’s model assumes r < d. The fixed rank-one witnesses have positive n and therefore satisfy the paper’s rank restriction.",
+      "source_statement": "The paper asks for a strictly positive lower bound for the least normalized full-Pauli Fisher eigenvalue at fixed rank, across all states of that rank and arbitrarily many ions. See §4.1, p. 11."
+    },
+    "dependencies": "The frozen input imports Mathlib. The disproof uses the fixed TrureTuring module and a bridge for the product Pauli eigenvectors and matching readouts.",
+    "domains": "Ion counts and ranks are natural numbers. Operators are complex matrices on binary words. Constants, curve parameters and directional readouts are real.",
+    "nonvacuity": "Rank-one GHZ phase curves at positive n supply nonzero admissible tangents. All their X/Y-only outcomes have positive probability.",
+    "preparer": "site-publication-c6926d84922b58a71bad81e5d607d5131bfbe035",
+    "reviewer": "site-review-mttQiEIjdti7W6c_ijqIEbEprNwEql4u0sjX40joetw",
+    "source_sha256": "8c8688f3d7276373090b45f2de936c337ad432c247f43c81df0f31d6cbc7b75c",
+    "target_digest": "aaaacbe672af0a025b9acf510e52b863aa262b8fe4ca2d671b74434e75106f0b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Anirudh Acharya",
+      "Theodore Kypraios",
+      "Mădălin Guţă"
+    ],
+    "locator": "§4.1 “Pauli settings,” p. 11, first paragraph after Fig. 5, beginning “away from zero and for ranks”; the conjecture begins “While the full dependence” (Efficient-Ion-Tomography.tex, line 360).",
+    "path": "README.md",
+    "prior_credit": "Acharya, Kypraios and Guţă pose the uniform lower-bound conjecture in arXiv:1510.03229v2. TrureTuring refutes the rank-tangent formulation in the cited fixed Lean declaration. Its witnesses are rank-one GHZ states with n > 0, which satisfy the paper’s r < 2^n assumption.",
+    "revision": "c6926d84922b58a71bad81e5d607d5131bfbe035",
+    "sha256": "8c8688f3d7276373090b45f2de936c337ad432c247f43c81df0f31d6cbc7b75c"
+  },
+  "source_digest": "8c8688f3d7276373090b45f2de936c337ad432c247f43c81df0f31d6cbc7b75c",
+  "sources": {
+    "README.md": {
+      "sha256": "8c8688f3d7276373090b45f2de936c337ad432c247f43c81df0f31d6cbc7b75c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped BigOperators Matrix.Norms.Elementwise ComplexOrder\n\n/-- A computational basis word has one bit for each ion. -/\nabbrev PauliFisher.Word (n : ℕ) := Fin n → Fin 2\n\nabbrev PauliFisher.Operator (n : ℕ) := Matrix (PauliFisher.Word n) (PauliFisher.Word n) ℂ\n\n/-- The settings `0, 1, 2` represent `X, Y, Z`. Outcomes `0, 1` represent `+1, -1`. -/\nnoncomputable def PauliFisher.eigenvector (s : Fin 3) (o : Fin 2) : Fin 2 → ℂ :=\n  let a : ℂ := ((Real.sqrt 2)⁻¹ : ℝ)\n  let sign : ℂ := (-1 : ℂ) ^ (o : ℕ)\n  if s = 2 then\n    if o = 0 then ![1, 0] else ![0, 1]\n  else if s = 0 then ![a, sign * a]\n  else ![a, Complex.I * sign * a]\n\nnoncomputable def PauliFisher.productVector {n : ℕ} (s : Fin n → Fin 3)\n    (o : PauliFisher.Word n) (b : PauliFisher.Word n) : ℂ :=\n  ∏ j, PauliFisher.eigenvector (s j) (o j) (b j)\n\nnoncomputable def PauliFisher.readout {n : ℕ} (A : PauliFisher.Operator n)\n    (u : PauliFisher.Word n → ℂ) : ℝ :=\n  (star u ⬝ᵥ (A *ᵥ u)).re\n\n/-- Real division assigns a zero summand to an outcome of zero probability. -/\nnoncomputable def PauliFisher.settingFisher {n : ℕ} (ρ v : PauliFisher.Operator n)\n    (s : Fin n → Fin 3) : ℝ :=\n  ∑ o : PauliFisher.Word n, PauliFisher.readout v (PauliFisher.productVector s o) ^ 2 /\n    PauliFisher.readout ρ (PauliFisher.productVector s o)\n\nnoncomputable def PauliFisher.averageFisher {n : ℕ} (ρ v : PauliFisher.Operator n) : ℝ :=\n  Finset.univ.expect (PauliFisher.settingFisher ρ v)\n\ndef PauliFisher.IsDensity {n : ℕ} (ρ : PauliFisher.Operator n) : Prop :=\n  ρ.PosSemidef ∧ ρ.trace = 1\n\n/-- A tangent is the derivative at zero of a curve of rank-`r` density matrices. -/\ndef PauliFisher.IsRankTangent {n : ℕ} (r : ℕ) (ρ v : PauliFisher.Operator n) : Prop :=\n  ∃ γ : ℝ → PauliFisher.Operator n,\n    γ 0 = ρ ∧ HasDerivAt γ v 0 ∧ ∀ t, PauliFisher.IsDensity (γ t) ∧ (γ t).rank = r\n\n/-- The dimension-independent lower bound for uniformly averaged Pauli Fisher information. -/\ndef wishpool_target_prop : Prop :=\n  ∀ r : ℕ, 1 ≤ r → ∃ c : ℝ, 0 < c ∧ ∀ n : ℕ,\n    ∀ ρ v : PauliFisher.Operator n,\n      PauliFisher.IsDensity ρ → ρ.rank = r → PauliFisher.IsRankTangent r ρ v →\n      c * (v * v).trace.re ≤ PauliFisher.averageFisher ρ v\n",
+    "state": "preparing",
+    "target_digest": "aaaacbe672af0a025b9acf510e52b863aa262b8fe4ca2d671b74434e75106f0b"
+  },
+  "target_id": "proposition"
+}
