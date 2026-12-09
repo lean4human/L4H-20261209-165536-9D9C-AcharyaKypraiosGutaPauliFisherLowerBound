@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The paper’s local model assumes r < d. The explicit Lean version allows full rank and n = 0, and the exact-rank premise is impossible for ranks above d.",
+      "clause": "rank-uniformity",
+      "conclusion": "The directional Fisher bound holds with the same constant on every admissible state and direction, across ion counts.",
+      "definitions": "Uniformity at fixed rank requires one dimension-independent constant on the entire sequence of admissible n-ion states.",
+      "dependencies": "Section 4.1, p. 11 supplies rank-only uniformity and arbitrarily many ions. Target.lean lines 46–50 preserve the quantifier order.",
+      "hypotheses": "The state has positive semidefiniteness, trace one and exact rank r. The direction must be tangent to that rank stratum at the state.",
+      "nonvacuity": "Rank one has nonzero admissible tangents for every positive ion count, as witnessed by the fixed GHZ phase family.",
+      "quantifiers": "Choose a positive natural rank first and then a positive real constant. The ion count, density matrix and tangent are all quantified after the constant.",
+      "scope_and_credit": "The conjecture is due to Acharya, Kypraios and Guţă. TrureTuring issue #24270 fixes the expanded all-natural n tangent reading.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 0 the single basis word gives one-dimensional matrices. Trace one makes the only density state scalar one.",
+      "clause": "density-and-dimension",
+      "conclusion": "The hypotheses select exactly the admissible density matrices on which the frozen lower bound is tested.",
+      "definitions": "The functions Fin n → Fin 2 index 2^n basis vectors. Target operators are square complex matrices on those indices.",
+      "dependencies": "Section 2, p. 4 and Target.lean lines 7–9 and 37–38 give the dimension and density conditions. Line 49 gives exact rank.",
+      "hypotheses": "Positive semidefiniteness and trace one come from IsDensity. A separate premise requires rank equal to r.",
+      "nonvacuity": "Computational basis projectors at positive n are rank-one positive semidefinite matrices of trace one.",
+      "quantifiers": "For each n the quantifiers range over all complex operator pairs on the n-ion computational words.",
+      "scope_and_credit": "The physical model comes from the paper. The indexing by binary functions is the fixed Lean representation of its computational basis.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A local differentiable curve can be extended in the parameter by composing with a bounded real map fixing zero and having derivative one there.",
+      "clause": "rank-tangent",
+      "conclusion": "The same direction v supplies the derivative of the Born probability and the matrix used to compute the squared Frobenius norm.",
+      "definitions": "The matrix tangent is the derivative at zero. A chart direction w gives the local derivative Σₐ wₐ ∂ₐρ.",
+      "dependencies": "Section 2, p. 5, Eq. (3) supplies the local chart. Target.lean lines 40–43 and 49 specify its curve interpretation.",
+      "hypotheses": "The curve passes through ρ at zero and is differentiable there. All of its values are trace-one positive semidefinite matrices of rank r.",
+      "nonvacuity": "Constant curves give the zero tangent at every admissible state. The fixed phase curves supply nonzero tangents at every positive n.",
+      "quantifiers": "For each tested direction v there exists a real-parameter curve through ρ whose rank and density are required for every real parameter value.",
+      "scope_and_credit": "The authors work with a local chart in the fixed-rank manifold. The globally parametrized rank-preserving curve belongs to the frozen tangent formulation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty product at n = 0 gives one setting and one outcome, so the finite domains are nonempty.",
+      "clause": "joint-pauli-readout",
+      "conclusion": "The finite index preserves all measured signs of the joint outcome used in the Fisher formula.",
+      "definitions": "The Pauli eigenvectors are unit vectors and their tensor product gives an outcome vector. The real part of its matrix expectation gives the readout.",
+      "dependencies": "Section 2, p. 4, Eq. (2) and Target.lean lines 11–26 agree on the Born rule and the complete joint measurement.",
+      "hypotheses": "A trace-one positive semidefinite ρ gives a Born probability. The same real-linear functional on v gives the probability derivative.",
+      "nonvacuity": "Each setting at positive n has 2^n product eigenvectors forming an orthonormal basis of the state space.",
+      "quantifiers": "Every setting chooses independently one Pauli axis at each ion. Every outcome specifies the full string of local measurement signs.",
+      "scope_and_credit": "The source authors define the fine-grained experiment in §2 and compare it with Pauli expectation measurements in §5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Real division implements the zero-denominator choice stated in the manuscript. At a zero tangent every Fisher summand is zero.",
+      "clause": "mean-fisher",
+      "conclusion": "This average gives the right-hand side of the directional inequality, with normalization by the number of settings.",
+      "definitions": "The per-setting quadratic form sums the squared tangent readout divided by the state readout. The full Fisher form is its uniform setting average.",
+      "dependencies": "Section 2, Eq. (4), and §4.1, p. 9 supply the Fisher matrix and its full average. Target.lean lines 28–35 implement both.",
+      "hypotheses": "The freeze takes zero-probability summands to be zero. The fixed X/Y-only witness outcomes have positive probability. Z-containing witness probabilities are phase-independent.",
+      "nonvacuity": "The designs and outcome spaces are finite and nonempty. The fixed witness has strictly positive probabilities and nonzero information on X/Y-only settings.",
+      "quantifiers": "The inner sum uses all joint outcomes of each setting. The outer uniform average ranges over all 3^n product settings.",
+      "scope_and_credit": "The Born and Fisher formulas come from the paper. The zero-term convention is given explicitly by the registered TrureTuring reading.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The Lean target includes v = 0, for which both sides vanish. The counterexamples are rank one with n > 0, hence satisfy r < 2^n.",
+      "clause": "frobenius-normalized-bound",
+      "conclusion": "Using G^{1/2}w in the Rayleigh quotient yields the stated lower-bound direction. A weak positive bound implies a strict one after reducing the constant.",
+      "definitions": "Re Tr(v²) equals the squared Frobenius norm for Hermitian v. In local coordinates it is wᵀGw and the Fisher form is wᵀĪw.",
+      "dependencies": "Section 4.1, pp. 10–11 and Appendix A, Eq. (A.2) supply the normalized spectrum and the metric. The inequality is in Target.lean line 50.",
+      "hypotheses": "The Rayleigh quotient uses nonzero coordinate directions and the positive definite local metric G. Derivatives of the density curves are Hermitian.",
+      "nonvacuity": "The recorded phase tangent has squared norm 1/2. Its normalized Fisher value 2(2/3)^n can be below any positive constant.",
+      "quantifiers": "Every admissible matrix tangent is tested with a constant fixed earlier at its prescribed rank.",
+      "scope_and_credit": "The frozen target records the affirmative conjecture of the paper authors. The fixed TrureTuring result declares a proof of its negation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3ad7de873333c21cb3cabf301f1c2b7691dcb743c4d155d88bfc0d25a1f001bf",
+  "repository": "lean4human/L4H-20261209-165536-9D9C-AcharyaKypraiosGutaPauliFisherLowerBound",
+  "reviewer_operation": "site-review-mttQiEIjdti7W6c_ijqIEbEprNwEql4u0sjX40joetw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six anchored obligations cover the complete frozen proposition, including quantifier order, density, rank-preserving tangents, the joint Pauli design and Born readout, the average Fisher form and the direction of the normalized lower bound. The comparison accounts for the paper’s strict rank cutoff and the freeze’s zero-probability convention. The fixed rank-one witnesses lie in the paper’s range. The separate reduced-design MSE question is recorded at its own source coordinates.",
+  "source_digest": "8c8688f3d7276373090b45f2de936c337ad432c247f43c81df0f31d6cbc7b75c",
+  "target_id": "proposition"
+}
