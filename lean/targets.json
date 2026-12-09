@@ -9,5 +9,35 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-165536-9D9C-AcharyaKypraiosGutaPauliFisherLowerBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a state $\\rho$ of $n$ two-level ions, let $\\bar I_\\rho$ be the classical Fisher information averaged uniformly over all $3^n$ product Pauli settings, using the full joint outcome of each setting. For each fixed rank $r\\ge 1$, is there a constant $c_r>0$ that works for every $n$, every rank-$r$ density matrix $\\rho$, and every rank-$r$ tangent $v$ at that state, so that\n$$\nc_r\\,\\operatorname{Re}\\operatorname{Tr}(v^2)\\le \\bar I_\\rho(v)?\n$$\nHere $\\bar I_\\rho(v)$ is the quadratic form of the average Fisher information in the tangent direction $v$. In the paper’s local coordinates, a direction $w$ gives $v=\\sum_a w_a\\partial_a\\rho$, with $\\operatorname{Re}\\operatorname{Tr}(v^2)=w^{\\mathsf T}Gw$ and $\\bar I_\\rho(v)=w^{\\mathsf T}\\bar Iw$. The Rayleigh quotient of $G^{-1/2}\\bar I G^{-1/2}$ gives the stated lower bound.",
+          "title": "Acharya–Kypraios–Guţă conjecture on a uniform lower bound for Pauli Fisher information",
+          "value": "A bound independent of $n$ would supply the lower spectral bound in the paper’s concentration argument for random product Pauli settings at fixed rank."
+        },
+        "zh": {
+          "statement": "设 $\\rho$ 为 $n$ 个二能级离子的量子态。令 $\\bar I_\\rho$ 为对全部 $3^n$ 个 Pauli 乘积测量设置均匀平均得到的经典 Fisher 信息，每个设置保留完整的联合结果。对每个固定的秩 $r\\ge 1$，是否存在常数 $c_r>0$，使得对每个 $n$、每个秩为 $r$ 的密度矩阵 $\\rho$，以及该点每个秩 $r$ 切向量 $v$，都有\n$$\nc_r\\,\\operatorname{Re}\\operatorname{Tr}(v^2)\\le \\bar I_\\rho(v)?\n$$\n其中 $\\bar I_\\rho(v)$ 是平均 Fisher 信息沿 $v$ 的二次型。用论文的局部坐标表示时，方向 $w$ 给出 $v=\\sum_a w_a\\partial_a\\rho$，于是 $\\operatorname{Re}\\operatorname{Tr}(v^2)=w^{\\mathsf T}Gw$ 且 $\\bar I_\\rho(v)=w^{\\mathsf T}\\bar Iw$。所问下界由 $G^{-1/2}\\bar I G^{-1/2}$ 的 Rayleigh 商给出。",
+          "title": "Acharya–Kypraios–Guţă 的 Pauli 测量 Fisher 信息统一下界猜想",
+          "value": "若下界独立于 $n$，它就能为论文中固定秩下随机选取 Pauli 乘积测量设置的集中性论证提供所需的谱下界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Anirudh Acharya",
+          "Theodore Kypraios",
+          "Mădălin Guţă"
+        ],
+        "locator": "§4.1 “Pauli settings,” p. 11, first paragraph after Fig. 5, beginning “away from zero and for ranks”; the conjecture begins “While the full dependence” (Efficient-Ion-Tomography.tex, line 360).",
+        "path": "README.md",
+        "prior_credit": "Acharya, Kypraios and Guţă pose the uniform lower-bound conjecture in arXiv:1510.03229v2. TrureTuring refutes the rank-tangent formulation in the cited fixed Lean declaration. Its witnesses are rank-one GHZ states with n > 0, which satisfy the paper’s r < 2^n assumption.",
+        "revision": "c6926d84922b58a71bad81e5d607d5131bfbe035",
+        "sha256": "8c8688f3d7276373090b45f2de936c337ad432c247f43c81df0f31d6cbc7b75c"
+      },
+      "state": "preparing",
+      "target_digest": "aaaacbe672af0a025b9acf510e52b863aa262b8fe4ca2d671b74434e75106f0b"
+    }
+  }
 }
